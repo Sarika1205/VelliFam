@@ -1,0 +1,40 @@
+databases:
+  - name: vellifam-db
+    plan: free
+    databaseName: vellifam
+    user: vellifam
+
+services:
+  - type: web
+    name: vellifam-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vellifam-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_INTERNAL_KEY
+        sync: false
+      - key: AI_SERVICE_URL
+        sync: false # e.g. https://vellifam-ai.onrender.com
+      - key: CORS_ORIGINS
+        sync: false # e.g. https://vellifam.vercel.app
+
+  - type: web
+    name: vellifam-ai
+    runtime: docker
+    plan: free
+    rootDir: ai-service
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: AI_INTERNAL_KEY
+        sync: false # same value as on vellifam-api
+      - key: ANTHROPIC_API_KEY
+        sync: false # optional; extractive answers are used without it

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+target/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+*.mv.db
+*.trace.db
+data/
+.idea/
+.vscode/
+.pytest_cache/
