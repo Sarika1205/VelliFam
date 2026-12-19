@@ -6,6 +6,7 @@ import { ToastProvider } from "./ui";
 import { SessionProvider, useSession } from "./session";
 import Layout from "./Layout";
 import Landing from "./pages/Landing";
+import DemoLogin from "./pages/DemoLogin";
 import Dashboard from "./pages/Dashboard";
 import Vault from "./pages/Vault";
 import DocumentDetail from "./pages/DocumentDetail";
@@ -32,6 +33,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Landing mode="login" />} />
+      <Route path="/demo/:as" element={<DemoLogin />} />
       <Route path="/register" element={<Landing mode="register" />} />
       <Route path="/app" element={<Protected />}>
         <Route index element={<Dashboard />} />
