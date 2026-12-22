@@ -37,7 +37,7 @@ auto-reconciled; Aadhaar numbers are never stored in full (last 4 only); PAN/acc
 | Threat | Mitigation |
 |---|---|
 | Cross-workspace data access (IDOR) | Every route resolves membership for `{wid}` and scopes queries by workspace; non-members get 404; integration test enforces isolation |
-| Stolen credentials / session | BCrypt hashing, short-lived JWT, HTTPS only, 401 → client logout |
+| Stolen credentials / session | BCrypt hashing, JWT with 7-day expiry (refresh tokens planned), HTTPS only, 401 → client logout |
 | File access via leaked links | Signed HMAC tokens bound to document + 5-minute expiry; every access audited |
 | Malicious uploads | Size limit, extension + magic-byte allowlist, no execution, files never served from a public bucket; ClamAV hook point in pipeline (Phase 5) |
 | Prompt injection in documents | Document text wrapped as untrusted data, injection-looking lines stripped, model told to answer only from sources, answers must carry citations |

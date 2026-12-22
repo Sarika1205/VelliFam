@@ -6,6 +6,8 @@ __pycache__/
 .venv/
 .env
 .env.*
+!.env.example
+*.tsbuildinfo
 *.mv.db
 *.trace.db
 data/

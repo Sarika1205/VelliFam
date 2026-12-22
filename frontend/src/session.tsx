@@ -15,7 +15,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [wsId, setWsId] = useState<string | null>(wsStore.get());
 
   const logout = useCallback(() => { auth.clear(); setUser(null); setWorkspaces([]); setWsId(null); }, []);
-  useEffect(() => setUnauthorizedHandler(logout), [logout]);
+  useEffect(() => { setUnauthorizedHandler(logout); }, [logout]);
 
   const refreshWorkspaces = useCallback(async () => {
     const list = await api.workspaces();
